@@ -34,6 +34,15 @@ _Noreturn void longjmp (jmp_buf, int);
 
 #define setjmp setjmp
 
+#if defined(__wasm__) && !defined(__CHEERP__) && (defined(_POSIX_SOURCE) \
+ || defined(_POSIX_C_SOURCE) || defined(_XOPEN_SOURCE) || defined(_GNU_SOURCE) \
+ || defined(_BSD_SOURCE))
+/* The setjmp lowering of clang needs setjmp to be called by the function that
+ * longjmp returns to, so sigsetjmp saves the mask and expands to that call. */
+int __sigsetjmp_save (sigjmp_buf, int);
+#define sigsetjmp(buf, savemask) (__sigsetjmp_save((buf), (savemask)), setjmp((buf)))
+#endif
+
 #ifdef __cplusplus
 }
 #endif
