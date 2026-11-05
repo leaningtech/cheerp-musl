@@ -68,6 +68,44 @@ void __cheerp_init_tls()
 #endif
 }
 
+#if defined(__wasm__) && !defined(__CHEERP__)
+void __wasm_call_ctors(void);
+int __libc_start_main(int (*)(int, char **, char **), int, char **);
+int __main_void(void);
+
+hidden int __libc_argc;
+hidden char **__libc_argv;
+
+// NOTE: wasm-ld collects the constructors in __wasm_call_ctors instead of an init array
+void __libc_start_init(void)
+{
+	__wasm_call_ctors();
+}
+
+void __init_tls(size_t *aux)
+{
+	__cheerp_init_tls();
+}
+
+static int start_main(int argc, char **argv, char **envp)
+{
+	__libc_argc = argc;
+	__libc_argv = argv;
+	return __main_void();
+}
+
+#define START "_start"
+
+#include "crt_arch.h"
+
+void _start_c(long *p)
+{
+	int argc = p[0];
+	char **argv = (void *)(p+1);
+	__libc_start_main(start_main, argc, argv);
+}
+#endif
+
 #if defined(__ASMJS__) || defined(__wasm__)
 __attribute__((cheerp_jsexport))
 weak void __startThread(int func, int arg, int tp)
