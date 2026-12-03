@@ -9,16 +9,6 @@ extern hidden char **__libc_argv;
 
 int __main_argc_argv(int argc, char **argv);
 
-extern char **__environ;
-
-// NOTE: Clang keeps the name of a main(int, char **, char **), which takes the environment too
-__attribute__((__weak__)) int main(int argc, char **argv, char **envp);
-
-__attribute__((__weak__)) int __main_argc_argv(int argc, char **argv)
-{
-	return main(argc, argv, __environ);
-}
-
 int __main_void(void)
 {
 	return __main_argc_argv(__libc_argc, __libc_argv);
