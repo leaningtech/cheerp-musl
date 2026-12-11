@@ -124,6 +124,6 @@ weak void __startThread(int func, int arg, int tp)
 	__set_thread_area((void*)tp);
 	int(*f)(void*) = (int(*)(void*))func;
 	void* a = (void*)arg;
-	f(a);
+	__syscall(SYS_exit, f(a));
 }
 #endif
