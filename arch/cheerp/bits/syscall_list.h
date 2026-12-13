@@ -175,7 +175,7 @@ __SYSCALL_DEF(sched_get_priority_max, 159, int policy);
 __SYSCALL_DEF(sched_get_priority_min, 160, int policy);
 __SYSCALL_DEF(sched_rr_get_interval, 161, int pid, void* interval);
 __SYSCALL_DEF(nanosleep, 162, void* duration, void* rem);
-__SYSCALL_DEF(mremap, 163, long old_addr, long old_len, long new_len, long flags);
+__SYSCALL_DEF(mremap, 163, long old_addr, long old_len, long new_len, long flags, long new_addr);
 __SYSCALL_DEF(setresuid, 164, int ruid, int euid, int suid);
 __SYSCALL_DEF(getresuid, 165, int* ruid, int* euid, int* suid);
 __SYSCALL_DEF(vm86, 166, void* v86);
