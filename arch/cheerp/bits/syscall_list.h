@@ -185,7 +185,7 @@ __SYSCALL_DEF(nfsservctl, 169);
 __SYSCALL_DEF(setresgid, 170, int rgid, int egid, int sgid);
 __SYSCALL_DEF(getresgid, 171, int* rgid, int* egid, int* sgid);
 __SYSCALL_DEF(prctl, 172, int option, unsigned long arg2, unsigned long arg3, unsigned long arg4, unsigned long arg5);
-__SYSCALL_DEF(rt_sigreturn, 173);
+__SYSCALL_DEF(rt_sigreturn, 173, void* frame);
 __SYSCALL_DEF(rt_sigaction, 174, long sig, void* actptr, void* oldactptr, long sigsetsize);
 __SYSCALL_DEF(rt_sigprocmask, 175, long how, void* set, void* oldset, long sigsetsize);
 __SYSCALL_DEF(rt_sigpending, 176, void* set, long sigsetsize);
