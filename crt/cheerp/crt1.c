@@ -15,6 +15,12 @@ static struct tls_module main_tls;
 unsigned int volatile __tlsImage = 0x0;
 size_t volatile __tlsImageSize = 0;
 
+#if defined(__CHEERP__) && defined(__ASMJS__)
+// The limit and the base of the stack of the main thread, populated by LinearMemoryHelper
+weak hidden char* volatile _stackTop = 0;
+weak hidden char* volatile _stackBottom = 0;
+#endif
+
 #if defined(__wasm__) && !defined(__CHEERP__)
 extern void __wasm_init_tls(void *);
 #endif
@@ -58,6 +64,11 @@ void __cheerp_init_tls()
 	memset(mem, 0, libc.tls_size);
 	struct pthread* self = __copy_tls(mem);
 	self->map_base = mem;
+#if defined(__CHEERP__) && defined(__ASMJS__)
+	// There is no auxiliary vector for pthread_getattr_np to find the stack of the main thread
+	self->stack = _stackBottom;
+	self->stack_size = _stackBottom - _stackTop;
+#endif
 #if defined(__wasm__) && !defined(__CHEERP__)
 	void *tls_base = (unsigned char*)self - main_tls.offset;
 	__wasm_init_tls(tls_base);
